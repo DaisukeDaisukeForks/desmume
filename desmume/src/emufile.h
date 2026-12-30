@@ -130,7 +130,7 @@ public:
 	float read_floatLE();
 	
 	size_t write_buffer(std::vector<u8> &vec);
-	size_t read_buffer(std::vector<u8> &vec);
+	size_t read_buffer(std::vector<u8> &vec, u32 maxSize = 0xFFFFFFFF);
 	
 	size_t write_MemoryStream(EMUFILE_MEMORY &ms);
 	size_t read_MemoryStream(EMUFILE_MEMORY &ms);
@@ -288,7 +288,7 @@ class EMUFILE_FILE : public EMUFILE {
 protected:
 	FILE* _fp;
 	std::string _fname;
-	char _mode[16];
+	std::string _mode;
 	long _mFilePosition;
 	bool _mPositionCacheEnabled;
 	
@@ -301,12 +301,11 @@ protected:
 	} _mCondition;
 
 private:
-	void __open(const char* fname, const char* mode);
+	void __open(const std::string& fname, const std::string& mode);
 
 public:
 
-	EMUFILE_FILE(const std::string& fname, const char* mode) { __open(fname.c_str(),mode); }
-	EMUFILE_FILE(const char* fname, const char* mode) { __open(fname,mode); }
+	EMUFILE_FILE(const std::string& fname, const std::string& mode) { __open(fname,mode); }
 
 	void EnablePositionCache();
 

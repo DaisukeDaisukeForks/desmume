@@ -1185,7 +1185,7 @@ static void OpenNdsDialog(GSimpleAction *action, GVariant *parameter, gpointer u
             memset(&recentData, 0, sizeof(GtkRecentData));
             recentData.mime_type = g_strdup("application/x-nintendo-ds-rom");
             recentData.app_name = (gchar *) g_get_application_name ();
-            recentData.app_exec = g_strjoin (" ", g_get_prgname (), "%f", NULL);
+            recentData.app_exec = g_strdup ("desmume %f");
 
             GtkRecentManager *manager;
             manager = gtk_recent_manager_get_default ();
@@ -3901,7 +3901,8 @@ common_gtk_main(GApplication *app, gpointer user_data)
         // TODO: Why is there no GTK_RECENT_INFO()?!
         GtkRecentInfo *info = static_cast<GtkRecentInfo*>(data);
         const char *mime = gtk_recent_info_get_mime_type(info);
-        if (strcmp(mime, "application/x-nintendo-ds-rom") != 0) {
+        if (strcmp(mime, "application/x-nintendo-ds-rom") != 0 &&
+            strcmp(mime, "application/vnd.nintendo.nitro.rom") != 0) {
             gtk_recent_info_unref(info);
             return;
         }
@@ -4241,6 +4242,8 @@ int main (int argc, char *argv[])
 #endif
   // The global menu screws up the window size...
   unsetenv("UBUNTU_MENUPROXY");
+
+  g_set_prgname("org.desmume.DeSmuME");
 
   // this must be called as early as possible
   NDS_Init();
